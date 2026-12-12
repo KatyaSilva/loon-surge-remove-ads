@@ -1,11 +1,11 @@
 #!name=哔哩哔哩去广告
-#!desc=过滤开屏、推荐、播放页、评论区和直播广告，移除 iPad 番剧及影视页的付费提示，精简底栏和个人页，移除青少年模式弹窗及交互式弹幕。需 Surge iOS 5.14+ / Mac 5.9+，开启重写、脚本与 MITM，并安装及信任证书。已启用 MITM HTTP/2。空降助手和 CDN 优化默认关闭。
+#!desc=过滤开屏、推荐、播放页、评论区和直播广告，移除 iPad 番剧及影视页的付费提示，精简底栏和个人页，移除青少年模式弹窗及交互式弹幕。需 Surge iOS 5.14+ / Mac 5.9+，开启重写、脚本与 MITM，并安装及信任证书。已启用 MITM HTTP/2。默认开启空降助手和 CDN 优化。空降助手会向第三方查询视频分段，CDN 优化可能将部分视频地址改为 HTTP。
 #!author=kokoryh[https://github.com/kokoryh]
 #!homepage=https://github.com/kokoryh/Sparkle
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Bilibili.png
-#!version=2026.12.12
-#!arguments=displayUpList:show,purifyComment:true,optimizeRequest:on,sponsorBlock:#,sponsorBlockHost:bsb.prts.cc,sponsorBlockPolicy:DIRECT,optimizeCdn:#,cdnHost:upos-sz-mirrorcos.bilivideo.com,logLevel:off
-#!arguments-desc=displayUpList 控制动态页最常访问列表，show 始终显示，hide 隐藏，auto 仅在有直播时显示。\npurifyComment 控制置顶评论广告过滤，true 开启，false 关闭。\noptimizeRequest 优化评论区加载，默认 on，填 # 关闭。\nsponsorBlock 开启空降助手，默认 #，填 on 开启。会向第三方查询视频分段。B 站 9.17.0 及以上需手动点按章节跳转。\nsponsorBlockHost 填空降助手域名，默认 bsb.prts.cc，不含协议和路径。\nsponsorBlockPolicy 填请求所用的代理或策略组名称，默认 DIRECT。\noptimizeCdn 优化视频加载，默认 #，填 on 开启。启用后部分视频地址会改用 HTTP。\ncdnHost 填 CDN 域名，默认 upos-sz-mirrorcos.bilivideo.com。海外可选 upos-sz-mirrorcosov.bilivideo.com。\nlogLevel 可选 off / error / warn / info / debug。\n请停用其他匹配相同 B 站接口的去广告或增强模块，避免脚本冲突。
+#!version=2026.12.12.1
+#!arguments=displayUpList:show,purifyComment:true,optimizeRequest:on,sponsorBlock:on,sponsorBlockHost:bsb.prts.cc,sponsorBlockPolicy:DIRECT,optimizeCdn:on,cdnHost:upos-sz-mirrorcos.bilivideo.com,logLevel:off
+#!arguments-desc=displayUpList 控制动态页最常访问列表，show 始终显示，hide 隐藏，auto 仅在有直播时显示。\npurifyComment 控制置顶评论广告过滤，true 开启，false 关闭。\noptimizeRequest 优化评论区加载，默认 on，填 # 关闭。\nsponsorBlock 控制空降助手，默认 on，填 # 关闭。开启时会向第三方查询视频分段。B 站 9.17.0 及以上需手动点按章节跳转。\nsponsorBlockHost 填空降助手域名，默认 bsb.prts.cc，不含协议和路径。\nsponsorBlockPolicy 填请求所用的代理或策略组名称，默认 DIRECT。\noptimizeCdn 控制视频 CDN 优化，默认 on，填 # 关闭。启用后部分视频地址会改用 HTTP。\ncdnHost 填 CDN 域名，默认 upos-sz-mirrorcos.bilivideo.com。海外可选 upos-sz-mirrorcosov.bilivideo.com。\nlogLevel 可选 off / error / warn / info / debug。\n请停用其他匹配相同 B 站接口的去广告或增强模块，避免脚本冲突。
 
 # 脚本参数和接口规则已与 kokoryh/Sparkle@6afa4746（2026-12-11）核对。
 

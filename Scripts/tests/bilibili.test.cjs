@@ -27,30 +27,44 @@ function scripts(overrides = {}) {
   };
 }
 
-test('SponsorBlock stays off in both phases until enabled', () => {
+test('SponsorBlock and CDN optimization are enabled by default', () => {
   const lookup = scripts();
-  assert.equal(lookup('request', progress), undefined);
-  assert.equal(lookup('request', grpc + 'community.service.dm.v1.DM/DmSegMobile'), undefined);
-  assert.equal(lookup('response', progress).bsb, '#');
-  assert.equal(lookup('response', view).optimizeCdn, '#');
+  assert.equal(lookup('request', progress).bsbHost, 'bsb.prts.cc');
+  assert.equal(lookup('request', progress).bsbPolicy, 'DIRECT');
+  assert.equal(lookup('response', progress).bsb, 'on');
+  assert.equal(lookup('request', view).optimizeCdn, 'on');
+  assert.equal(lookup('response', view).optimizeCdn, 'on');
+  assert.equal(lookup('response', view).cdnHost, 'upos-sz-mirrorcos.bilivideo.com');
   assert.equal(lookup('request', view).purifyComment, true);
   assert.doesNotMatch(source, /^DOMAIN,bsbsb\.top,/m);
 });
 
+test('Turning off SponsorBlock disables both phases and leaves CDN optimization on', () => {
+  const lookup = scripts({ sponsorBlock: '#' });
+  assert.equal(lookup('request', progress), undefined);
+  assert.equal(lookup('request', grpc + 'community.service.dm.v1.DM/DmSegMobile'), undefined);
+  assert.equal(lookup('response', progress).bsb, '#');
+  assert.equal(lookup('response', view).optimizeCdn, 'on');
+});
+
 test('SponsorBlock passes the configured host and policy to the request script', () => {
-  const enabled = scripts({ sponsorBlock: 'on', sponsorBlockPolicy: '视频 代理', optimizeRequest: '#' });
+  const enabled = scripts({ sponsorBlockPolicy: '视频 代理', optimizeRequest: '#' });
   assert.equal(enabled('request', view), undefined);
   assert.equal(enabled('request', progress).bsbHost, 'bsb.prts.cc');
   assert.equal(enabled('request', progress).bsbPolicy, '视频 代理');
   assert.equal(enabled('response', progress).bsb, 'on');
-  const custom = scripts({ sponsorBlock: 'on', sponsorBlockHost: 'segments.example.org' });
+  const custom = scripts({ sponsorBlockHost: 'segments.example.org' });
   assert.equal(custom('request', grpc + 'community.service.dm.v1.DM/DmSegMobile').bsbHost, 'segments.example.org');
 });
 
 test('CDN settings reach playback, feeds, dynamic pages and history without overlapping scripts', () => {
   const cdnHost = 'cdn.example.org';
-  const enabled = scripts({ optimizeCdn: 'on', cdnHost });
-  const disabled = scripts();
+  const enabled = scripts({ cdnHost });
+  const disabled = scripts({ optimizeCdn: '#' });
+  assert.equal(disabled('request', view).optimizeCdn, '#');
+  assert.equal(disabled('response', view).optimizeCdn, '#');
+  assert.equal(disabled('response', progress).bsb, 'on');
+  assert.equal(disabled('request', progress).bsbHost, 'bsb.prts.cc');
   for (const args of [enabled('request', view), enabled('response', view),
     enabled('response', grpc + 'app.playerunite.v1.Player/PlayViewUnite'),
     enabled('response', grpc + 'app.dynamic.v2.Dynamic/DynAll')]) {
