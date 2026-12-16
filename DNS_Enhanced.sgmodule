@@ -1,4 +1,4 @@
-#!name=DNS 分流优化 (Based on Fries DNS Enhanced)
+#!name=🌐 DNS enhanced
 #!desc=基于 VirgilClyne/GetSomeFries DNS.sgmodule 实测优化：1.国内大厂按自有 DNS 分流解析 2.修复 360 DoH 失效 IP 3.移除失效 FCM 静态 IP 与超时海外 DoH 4.补充阿里/字节常用新域名
 #!author=VirgilClyne (optimized 2026-12-17)
 #!homepage=https://github.com/VirgilClyne/GetSomeFries/wiki/🌐-DNS
