@@ -1,5 +1,7 @@
 #!name=各软件去广告合集
-#!version=2026.12.13
+#!version=2026.12.19
+#!arguments=forceRedirect:true
+#!arguments-desc=forceRedirect 控制微信普通外链，默认 true 跳过确认页，填 false 保留原页面并通过通知打开。支付宝链接仍需点按通知。请只打开可信链接。
 #!desc=Reddit、虎扑、航旅纵横、知乎、得物、闲鱼、爱奇艺、小红书、酷安、微信公众号、微博、网易邮箱大师、拼多多、夸克、京东、高德地图、滴滴、百度网盘、12306、Keep、QQ音乐、Soul、大麦、淘宝、飞猪旅行、同花顺、永辉线上超市、山姆会员商店的去广告及界面精简模块，另含微信外部链接解锁。
 
 [Rule]
@@ -479,8 +481,8 @@ http-response-jq (?i)^https:\/\/api-sams\.walmartmobile\.cn\/api\/v1\/sams\/chan
 
 # 微信外部链接解锁
 # 来源：https://kelee.one/Tool/Loon/Lpx/Weixin_external_links_unlock.lpx；作者：zZPiglet；上游日期：2026-10-02 13:57:49。
-# 脚本使用原作者公开源，避免源站下载的 UA 限制；保留原作者对明文和 Base64 封禁链接的兼容。
-微信_外部链接解锁 = type=http-response, pattern=(?i)^https:\/\/(?:weixin110\.qq|security\.wechat)\.com\/cgi-bin\/mmspamsupport-bin\/newredirectconfirmcgi\?, script-path=https://raw.githubusercontent.com/zZPiglet/Task/master/asset/UnblockURLinWeChat.js, requires-body=true, max-size=-1, timeout=20
+# 强制跳转仅用于普通外链，短时间内重复跳转会回到确认页。
+微信_外部链接解锁 = type=http-response, pattern=(?i)^https:\/\/(?:weixin110\.qq|security\.wechat)\.com\/cgi-bin\/mmspamsupport-bin\/newredirectconfirmcgi\?, script-path=https://raw.githubusercontent.com/KatyaSilva/loon-surge-remove-ads/main/Scripts/wechat_redirect.js, requires-body=true, max-size=-1, engine=webview, timeout=10, argument="forceRedirect={{{forceRedirect}}}"
 
 # 微博
 微博_移除首页推广 = type=http-response, pattern=(?i)^https:\/\/api\.weibo\.cn\/2\/(?:checkin\/show|client\/publisher_list|push\/active), script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true, max-size=-1, timeout=20
